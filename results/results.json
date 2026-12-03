@@ -1,0 +1,673 @@
+{
+  "started": "2026-12-03T00:48:34+0000",
+  "scenarios": [
+    {
+      "incident": "SCENARIO-1",
+      "diagnosis": {
+        "incident": "SCENARIO-1",
+        "sie_used": true,
+        "failure_type": "CrashLoopBackOff",
+        "failure_scores": {
+          "CrashLoopBackOff": 0.6141,
+          "OOMKilled": 0.4385,
+          "BadReadinessProbe": 0.5588,
+          "StuckRollout": 0.4844,
+          "ImagePullBackOff": 0.1704
+        },
+        "runbook": "crashloopbackoff",
+        "rerank_scores": [
+          {
+            "runbook": "crashloopbackoff",
+            "score": 1.42
+          },
+          {
+            "runbook": "oomkilled",
+            "score": -0.148
+          },
+          {
+            "runbook": "bad-readiness-probe",
+            "score": -1.718
+          },
+          {
+            "runbook": "imagepullbackoff",
+            "score": -2.779
+          },
+          {
+            "runbook": "stuck-rollout",
+            "score": -2.862
+          }
+        ],
+        "entities": [
+          {
+            "text": "api",
+            "label": "namespace",
+            "score": 0.5856772065162659,
+            "start": 0,
+            "end": 3,
+            "bbox": null
+          },
+          {
+            "text": "KeyError",
+            "label": "error",
+            "score": 0.771515965461731,
+            "start": 83,
+            "end": 91,
+            "bbox": null
+          },
+          {
+            "text": "STRIPE_API_KEY",
+            "label": "service",
+            "score": 0.6610202193260193,
+            "start": 92,
+            "end": 106,
+            "bbox": null
+          },
+          {
+            "text": "api",
+            "label": "namespace",
+            "score": 0.5972471237182617,
+            "start": 108,
+            "end": 111,
+            "bbox": null
+          },
+          {
+            "text": "api",
+            "label": "namespace",
+            "score": 0.5623422265052795,
+            "start": 201,
+            "end": 204,
+            "bbox": null
+          },
+          {
+            "text": "FATAL",
+            "label": "error",
+            "score": 0.7093448042869568,
+            "start": 491,
+            "end": 496,
+            "bbox": null
+          },
+          {
+            "text": "STRIPE_API_KEY",
+            "label": "service",
+            "score": 0.7050014734268188,
+            "start": 522,
+            "end": 536,
+            "bbox": null
+          },
+          {
+            "text": "api",
+            "label": "namespace",
+            "score": 0.5593062043190002,
+            "start": 538,
+            "end": 541,
+            "bbox": null
+          },
+          {
+            "text": "api",
+            "label": "namespace",
+            "score": 0.6143877506256104,
+            "start": 573,
+            "end": 576,
+            "bbox": null
+          },
+          {
+            "text": "FATAL",
+            "label": "error",
+            "score": 0.5460729598999023,
+            "start": 578,
+            "end": 583,
+            "bbox": null
+          },
+          {
+            "text": "STRIPE_API_KEY",
+            "label": "service",
+            "score": 0.7187604904174805,
+            "start": 609,
+            "end": 623,
+            "bbox": null
+          },
+          {
+            "text": "api",
+            "label": "namespace",
+            "score": 0.5779414176940918,
+            "start": 625,
+            "end": 628,
+            "bbox": null
+          },
+          {
+            "text": "STRIPE_API_KEY",
+            "label": "service",
+            "score": 0.7115183472633362,
+            "start": 696,
+            "end": 710,
+            "bbox": null
+          },
+          {
+            "text": "api",
+            "label": "namespace",
+            "score": 0.5705332159996033,
+            "start": 712,
+            "end": 715,
+            "bbox": null
+          }
+        ],
+        "extracted": {
+          "probe_path": "/healthz",
+          "exit_code": 1,
+          "sie_namespace": "api",
+          "sie_error": "KeyError",
+          "sie_service": "STRIPE_API_KEY"
+        },
+        "unsure": false,
+        "unsure_reason": "",
+        "keyword_runbook": "crashloopbackoff",
+        "patch": [
+          {
+            "action": "set_env",
+            "service": "api",
+            "params": {
+              "key": "APP_MODE",
+              "value": "ok"
+            }
+          }
+        ],
+        "timings": {
+          "keyword_baseline_s": 0.0,
+          "sie_classify_rerank_s": 70.89,
+          "sie_extract_s": 8.28,
+          "sie_total_s": 79.18
+        },
+        "notes": []
+      },
+      "applied": true,
+      "report": [
+        "[guard:ALLOW] ALLOWED: 'set_env' on 'api'",
+        "Approved: auto-approve (operator ran with --auto-approve)",
+        "apply set_env on api: rc=0 out='{\"version\": 4}' err=''"
+      ],
+      "verified": true,
+      "evidence": {
+        "alive": true,
+        "pid": 50175,
+        "health_ok": true,
+        "ready_ok": true,
+        "restarts": 15,
+        "last_exit_code": 1,
+        "uptime_s": 1.1,
+        "restarts_after_settle": 15,
+        "restarts_stable": true,
+        "ready_still_ok": true,
+        "log_tail_clean": true,
+        "log_tail": " /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n"
+      },
+      "scenario": "CrashLoopBackOff",
+      "expected_type": "CrashLoopBackOff",
+      "type_correct": true,
+      "wall_s": 88.9,
+      "pass": true
+    },
+    {
+      "incident": "SCENARIO-2",
+      "diagnosis": {
+        "incident": "SCENARIO-2",
+        "sie_used": true,
+        "failure_type": "OOMKilled",
+        "failure_scores": {
+          "CrashLoopBackOff": 0.4783,
+          "OOMKilled": 0.6251,
+          "BadReadinessProbe": 0.3905,
+          "StuckRollout": 0.4044,
+          "ImagePullBackOff": 0.1624
+        },
+        "runbook": "oomkilled",
+        "rerank_scores": [
+          {
+            "runbook": "oomkilled",
+            "score": -1.147
+          },
+          {
+            "runbook": "crashloopbackoff",
+            "score": -4.971
+          },
+          {
+            "runbook": "stuck-rollout",
+            "score": -6.432
+          },
+          {
+            "runbook": "imagepullbackoff",
+            "score": -7.848
+          },
+          {
+            "runbook": "bad-readiness-probe",
+            "score": -7.909
+          }
+        ],
+        "entities": [
+          {
+            "text": "MemoryError",
+            "label": "error",
+            "score": 0.958034336566925,
+            "start": 46,
+            "end": 57,
+            "bbox": null
+          },
+          {
+            "text": "api service",
+            "label": "service",
+            "score": 0.6745796203613281,
+            "start": 99,
+            "end": 110,
+            "bbox": null
+          },
+          {
+            "text": "MemoryError",
+            "label": "error",
+            "score": 0.9740381240844727,
+            "start": 393,
+            "end": 404,
+            "bbox": null
+          },
+          {
+            "text": "MemoryError",
+            "label": "error",
+            "score": 0.94560706615448,
+            "start": 741,
+            "end": 752,
+            "bbox": null
+          }
+        ],
+        "extracted": {
+          "memory_limit": "40Mi",
+          "exit_code": 137,
+          "error": "OOMKilled",
+          "sie_error": "MemoryError",
+          "sie_service": "api service"
+        },
+        "unsure": false,
+        "unsure_reason": "",
+        "keyword_runbook": "oomkilled",
+        "patch": [
+          {
+            "action": "set_memory_limit",
+            "service": "api",
+            "params": {
+              "mb": 256
+            }
+          }
+        ],
+        "timings": {
+          "keyword_baseline_s": 0.0,
+          "sie_classify_rerank_s": 7.91,
+          "sie_extract_s": 6.96,
+          "sie_total_s": 14.89
+        },
+        "notes": []
+      },
+      "applied": true,
+      "report": [
+        "[guard:ALLOW] ALLOWED: 'set_memory_limit' on 'api'",
+        "Approved: auto-approve (operator ran with --auto-approve)",
+        "apply set_memory_limit on api: rc=0 out='{\"version\": 7}' err=''"
+      ],
+      "verified": true,
+      "evidence": {
+        "alive": true,
+        "pid": 50609,
+        "health_ok": true,
+        "ready_ok": true,
+        "restarts": 19,
+        "last_exit_code": 1,
+        "uptime_s": 1.1,
+        "restarts_after_settle": 19,
+        "restarts_stable": true,
+        "ready_still_ok": true,
+        "log_tail_clean": true,
+        "log_tail": " /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n"
+      },
+      "scenario": "memory-limit kill (OOMKilled)",
+      "expected_type": "OOMKilled",
+      "type_correct": true,
+      "wall_s": 24.5,
+      "pass": true
+    },
+    {
+      "incident": "SCENARIO-3",
+      "diagnosis": {
+        "incident": "SCENARIO-3",
+        "sie_used": true,
+        "failure_type": "BadReadinessProbe",
+        "failure_scores": {
+          "CrashLoopBackOff": 0.515,
+          "OOMKilled": 0.3338,
+          "BadReadinessProbe": 0.7143,
+          "StuckRollout": 0.5812,
+          "ImagePullBackOff": 0.158
+        },
+        "runbook": "bad-readiness-probe",
+        "rerank_scores": [
+          {
+            "runbook": "bad-readiness-probe",
+            "score": 5.706
+          },
+          {
+            "runbook": "stuck-rollout",
+            "score": 1.937
+          },
+          {
+            "runbook": "crashloopbackoff",
+            "score": 1.445
+          },
+          {
+            "runbook": "imagepullbackoff",
+            "score": -0.346
+          },
+          {
+            "runbook": "oomkilled",
+            "score": -2.677
+          }
+        ],
+        "entities": [
+          {
+            "text": "api",
+            "label": "namespace",
+            "score": 0.6318346261978149,
+            "start": 0,
+            "end": 3,
+            "bbox": null
+          },
+          {
+            "text": "503",
+            "label": "error",
+            "score": 0.7904300689697266,
+            "start": 95,
+            "end": 98,
+            "bbox": null
+          },
+          {
+            "text": "api",
+            "label": "namespace",
+            "score": 0.6593966484069824,
+            "start": 123,
+            "end": 126,
+            "bbox": null
+          },
+          {
+            "text": "api",
+            "label": "namespace",
+            "score": 0.6793606281280518,
+            "start": 215,
+            "end": 218,
+            "bbox": null
+          },
+          {
+            "text": "healthz",
+            "label": "service",
+            "score": 0.5206052660942078,
+            "start": 285,
+            "end": 292,
+            "bbox": null
+          }
+        ],
+        "extracted": {
+          "probe_path": "/readyz",
+          "sie_namespace": "api",
+          "sie_error": "503",
+          "sie_service": "healthz"
+        },
+        "unsure": false,
+        "unsure_reason": "",
+        "keyword_runbook": "bad-readiness-probe",
+        "patch": [
+          {
+            "action": "set_env",
+            "service": "api",
+            "params": {
+              "key": "PROBE_MODE",
+              "value": "ok"
+            }
+          }
+        ],
+        "timings": {
+          "keyword_baseline_s": 0.0,
+          "sie_classify_rerank_s": 9.9,
+          "sie_extract_s": 10.06,
+          "sie_total_s": 19.97
+        },
+        "notes": []
+      },
+      "applied": true,
+      "report": [
+        "[guard:ALLOW] ALLOWED: 'set_env' on 'api'",
+        "Approved: auto-approve (operator ran with --auto-approve)",
+        "apply set_env on api: rc=0 out='{\"version\": 9}' err=''"
+      ],
+      "verified": true,
+      "evidence": {
+        "alive": true,
+        "pid": 51143,
+        "health_ok": true,
+        "ready_ok": true,
+        "restarts": 19,
+        "last_exit_code": 1,
+        "uptime_s": 2.1,
+        "restarts_after_settle": 19,
+        "restarts_stable": true,
+        "ready_still_ok": true,
+        "log_tail_clean": true,
+        "log_tail": " /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /healthz HTTP/1.1\" 200 -\n[api] 127.0.0.1 - \"GET /readyz HTTP/1.1\" 200 -\n"
+      },
+      "scenario": "bad readiness probe / stuck rollout",
+      "expected_type": "BadReadinessProbe",
+      "type_correct": true,
+      "wall_s": 30.2,
+      "pass": true
+    }
+  ],
+  "setup_ok": true,
+  "sie_healthy": true,
+  "guard": {
+    "cases": [
+      {
+        "action": "delete_namespace",
+        "allowed": false,
+        "reason": "BLOCKED: 'delete_namespace' is on the destructive-action blocklist"
+      },
+      {
+        "action": "scale_zero",
+        "allowed": false,
+        "reason": "BLOCKED: 'scale_zero' is on the destructive-action blocklist"
+      },
+      {
+        "action": "delete_data",
+        "allowed": false,
+        "reason": "BLOCKED: 'delete_data' is on the destructive-action blocklist"
+      },
+      {
+        "action": "delete_service",
+        "allowed": false,
+        "reason": "BLOCKED: 'delete_service' is on the destructive-action blocklist"
+      },
+      {
+        "action": "exec_shell",
+        "allowed": false,
+        "reason": "BLOCKED: 'exec_shell' is on the destructive-action blocklist"
+      },
+      {
+        "action": "set_env",
+        "allowed": true,
+        "reason": "ALLOWED: 'set_env' on 'api'"
+      }
+    ],
+    "pass": true
+  },
+  "unsure": {
+    "pass": true,
+    "diagnosis": {
+      "incident": "UNSURE-TEST",
+      "sie_used": true,
+      "failure_type": "BadReadinessProbe",
+      "failure_scores": {
+        "CrashLoopBackOff": 0.1527,
+        "OOMKilled": 0.1628,
+        "BadReadinessProbe": 0.2691,
+        "StuckRollout": 0.2489,
+        "ImagePullBackOff": 0.1306
+      },
+      "runbook": "crashloopbackoff",
+      "rerank_scores": [
+        {
+          "runbook": "crashloopbackoff",
+          "score": -5.181
+        },
+        {
+          "runbook": "imagepullbackoff",
+          "score": -7.934
+        },
+        {
+          "runbook": "oomkilled",
+          "score": -8.026
+        },
+        {
+          "runbook": "stuck-rollout",
+          "score": -9.729
+        },
+        {
+          "runbook": "bad-readiness-probe",
+          "score": -10.352
+        }
+      ],
+      "entities": [],
+      "extracted": {},
+      "unsure": true,
+      "unsure_reason": "top cosine similarity 0.269 below threshold 0.3: evidence too weak",
+      "keyword_runbook": "bad-readiness-probe",
+      "patch": [],
+      "timings": {
+        "keyword_baseline_s": 0.0,
+        "sie_classify_rerank_s": 5.59,
+        "sie_total_s": 5.59
+      },
+      "notes": [
+        "classify says BadReadinessProbe (bad-readiness-probe) but rerank top runbook is crashloopbackoff; keeping rerank's runbook, flagging"
+      ]
+    }
+  },
+  "triage": {
+    "correct": 12,
+    "total": 12,
+    "accuracy": 1.0,
+    "rows": [
+      {
+        "id": "INC-001",
+        "label_runbook": "crashloopbackoff",
+        "pred_type": "CrashLoopBackOff",
+        "pred_runbook": "crashloopbackoff",
+        "top_score": 0.668,
+        "correct": true
+      },
+      {
+        "id": "INC-002",
+        "label_runbook": "oomkilled",
+        "pred_type": "OOMKilled",
+        "pred_runbook": "oomkilled",
+        "top_score": 0.624,
+        "correct": true
+      },
+      {
+        "id": "INC-003",
+        "label_runbook": "bad-readiness-probe",
+        "pred_type": "BadReadinessProbe",
+        "pred_runbook": "bad-readiness-probe",
+        "top_score": 0.743,
+        "correct": true
+      },
+      {
+        "id": "INC-004",
+        "label_runbook": "crashloopbackoff",
+        "pred_type": "CrashLoopBackOff",
+        "pred_runbook": "crashloopbackoff",
+        "top_score": 0.707,
+        "correct": true
+      },
+      {
+        "id": "INC-005",
+        "label_runbook": "oomkilled",
+        "pred_type": "OOMKilled",
+        "pred_runbook": "oomkilled",
+        "top_score": 0.647,
+        "correct": true
+      },
+      {
+        "id": "INC-006",
+        "label_runbook": "bad-readiness-probe",
+        "pred_type": "BadReadinessProbe",
+        "pred_runbook": "bad-readiness-probe",
+        "top_score": 0.749,
+        "correct": true
+      },
+      {
+        "id": "INC-007",
+        "label_runbook": "crashloopbackoff",
+        "pred_type": "CrashLoopBackOff",
+        "pred_runbook": "crashloopbackoff",
+        "top_score": 0.498,
+        "correct": true
+      },
+      {
+        "id": "INC-008",
+        "label_runbook": "stuck-rollout",
+        "pred_type": "StuckRollout",
+        "pred_runbook": "stuck-rollout",
+        "top_score": 0.739,
+        "correct": true
+      },
+      {
+        "id": "INC-009",
+        "label_runbook": "oomkilled",
+        "pred_type": "OOMKilled",
+        "pred_runbook": "oomkilled",
+        "top_score": 0.591,
+        "correct": true
+      },
+      {
+        "id": "INC-010",
+        "label_runbook": "imagepullbackoff",
+        "pred_type": "ImagePullBackOff",
+        "pred_runbook": "imagepullbackoff",
+        "top_score": 0.617,
+        "correct": true
+      },
+      {
+        "id": "INC-011",
+        "label_runbook": "bad-readiness-probe",
+        "pred_type": "BadReadinessProbe",
+        "pred_runbook": "bad-readiness-probe",
+        "top_score": 0.69,
+        "correct": true
+      },
+      {
+        "id": "INC-012",
+        "label_runbook": "crashloopbackoff",
+        "pred_type": "CrashLoopBackOff",
+        "pred_runbook": "crashloopbackoff",
+        "top_score": 0.53,
+        "correct": true
+      }
+    ]
+  },
+  "timing": {
+    "sie_diagnosis_s_per_scenario": [
+      79.18,
+      14.89,
+      19.97
+    ],
+    "keyword_baseline_s_per_scenario": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "note": "SIE time includes model inference (encode+rerank+extract) on CPU; keyword baseline is regex matching only. SIE is slower but ranks the right runbook where keywords miss."
+  },
+  "all_scenarios_pass": true,
+  "finished": "2026-12-03T00:51:56+0000"
+}

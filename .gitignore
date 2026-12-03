@@ -1,0 +1,30 @@
+# Python / venv / caches
+__pycache__/
+*.pyc
+sie-venv/
+.venv/
+hf-cache/
+*.log
+
+# Runtime state (pids, logs, per-service logs, deploy state)
+demo/app/state/
+demo/app/data/
+results/audit.jsonl
+results/harness-*.log
+!results/results.json
+!results/results.md
+
+# Infra tools + data (large binaries, docker data)
+tools/
+.docker-data/
+*.tgz
+
+# Secrets / kubeconfig — never commit
+*.env
+*.key
+*.pem
+kubeconfig
+.kube/
+
+# OS
+.DS_Store

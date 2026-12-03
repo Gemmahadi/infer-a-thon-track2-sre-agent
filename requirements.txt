@@ -1,0 +1,7 @@
+# Runtime dependencies (installed in the PARENT dir venv ../sie-venv,
+# which also serves the SIE server — do not create a second venv here).
+# Install: uv venv ../sie-venv --python 3.12
+#          uv pip install --torch-backend=cpu torch
+#          uv pip install --torch-backend=cpu "sie-server[local]" sie-sdk
+sie-sdk
+numpy

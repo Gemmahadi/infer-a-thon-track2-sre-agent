@@ -1,0 +1,44 @@
+{
+  "services": {
+    "api": {
+      "cmd": [
+        "api.py"
+      ],
+      "env": {
+        "ALLOC_MB": "48",
+        "APP_MODE": "ok",
+        "PORT": "8001",
+        "PROBE_MODE": "ok"
+      },
+      "health": "/healthz",
+      "memory_limit_mb": 256,
+      "port": 8001,
+      "ready": "/readyz"
+    },
+    "store": {
+      "cmd": [
+        "store.py"
+      ],
+      "env": {
+        "PORT": "8003"
+      },
+      "health": "/healthz",
+      "memory_limit_mb": 0,
+      "port": 8003,
+      "ready": "/healthz"
+    },
+    "worker": {
+      "cmd": [
+        "worker.py"
+      ],
+      "env": {
+        "PORT": "8002"
+      },
+      "health": "/healthz",
+      "memory_limit_mb": 0,
+      "port": 8002,
+      "ready": "/healthz"
+    }
+  },
+  "version": 9
+}
